@@ -110,10 +110,6 @@ frontend/src/
 
 PWA: service worker registered (`ngsw-worker.js`), `manifest.webmanifest` with 8 icons + 1 maskable,
 offline mode tested (app opens and shows the last loaded tasks).
-Lighthouse 12+ no longer has a "PWA" category; check it in DevTools → Application → Manifest / Service workers.
-HTTPS: when deployed (Netlify, Vercel, GitHub Pages…) HTTPS and the redirect from HTTP are provided by the host;
-`localhost` counts as secure for service workers.
-
 ---
 
 ## Help
