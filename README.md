@@ -110,6 +110,7 @@ frontend/src/
 
 PWA: service worker registered (`ngsw-worker.js`), `manifest.webmanifest` with 8 icons + 1 maskable,
 offline mode tested (app opens and shows the last loaded tasks).
+
 ---
 
 ## Help
