@@ -1,0 +1,87 @@
+<main class="auth-screen" id="main">
+  <div class="auth-logo">
+    <img src="images/logo.svg" alt="" width="56" height="56" />
+    <span>Tasktioner</span>
+  </div>
+
+  <section class="card auth-card stack" aria-labelledby="login-title">
+    <div class="stack-sm">
+      <h1 id="login-title">Sign in</h1>
+      <p class="muted">Welcome back. Your tasks are waiting.</p>
+    </div>
+
+    @if (sessionExpired()) {
+      <div class="alert alert-info" role="status">
+        <app-icon name="info" />
+        <div class="alert-body">Your session has expired. Please sign in again to continue.</div>
+      </div>
+    }
+
+    @if (serverError(); as message) {
+      <div class="alert alert-error" role="alert">
+        <app-icon name="alert" />
+        <div class="alert-body">{{ message }}</div>
+      </div>
+    }
+
+    <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label class="field-label" for="login-username">Username</label>
+        <input
+          id="login-username"
+          class="input"
+          formControlName="username"
+          autocomplete="username"
+          autocapitalize="none"
+          [attr.aria-invalid]="invalid('username')"
+          [attr.aria-describedby]="invalid('username') ? 'login-username-error' : null"
+        />
+        @if (invalid('username')) {
+          <p class="field-error" id="login-username-error"><app-icon name="alert" [size]="16" />Enter your username.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="login-password">Password</label>
+        <div class="input-with-action">
+          <input
+            id="login-password"
+            class="input"
+            formControlName="password"
+            autocomplete="current-password"
+            [type]="showPassword() ? 'text' : 'password'"
+            [attr.aria-invalid]="invalid('password')"
+            [attr.aria-describedby]="invalid('password') ? 'login-password-error' : null"
+          />
+          <button
+            type="button"
+            class="icon-btn"
+            (click)="showPassword.set(!showPassword())"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="showPassword()"
+          >
+            <app-icon [name]="showPassword() ? 'eyeOff' : 'eye'" />
+          </button>
+        </div>
+        @if (invalid('password')) {
+          <p class="field-error" id="login-password-error"><app-icon name="alert" [size]="16" />Enter your password.</p>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" [disabled]="submitting()">
+        @if (submitting()) {
+          <span class="spinner" aria-hidden="true"></span> Signing in…
+        } @else {
+          Sign in
+        }
+      </button>
+    </form>
+
+    <p class="muted">
+      New here? <a routerLink="/register">Create an account</a>
+    </p>
+    <p class="field-hint">Demo account: <strong>demo</strong> / <strong>demo1234</strong></p>
+  </section>
+
+  <a routerLink="/help" class="back-link"><app-icon name="help" [size]="18" /> Help and FAQ</a>
+</main>

@@ -1,0 +1,101 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Overview</h1>
+      <p class="subtitle">How your tasks are going.</p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="row muted" role="status"><span class="spinner" aria-hidden="true"></span> Loading your progress…</p>
+  } @else if (loadError(); as message) {
+    <div class="alert alert-error" role="alert">
+      <app-icon name="alert" />
+      <div class="alert-body">
+        <span>{{ message }}</span>
+        <div><button type="button" class="btn btn-secondary" (click)="load()"><app-icon name="refresh" [size]="18" /> Try again</button></div>
+      </div>
+    </div>
+  } @else if (total() === 0) {
+    <div class="empty-state">
+      <app-icon name="chart" [size]="40" [strokeWidth]="1.5" />
+      <p>Nothing to show yet. Add some tasks and come back.</p>
+      <a routerLink="/tasks/new" class="btn btn-primary"><app-icon name="plus" [size]="18" /> New task</a>
+    </div>
+  } @else {
+    <section class="stats" aria-label="Totals">
+      <div class="stat card">
+        <span class="stat-value">{{ total() }}</span>
+        <span class="stat-label">Tasks</span>
+      </div>
+      <a class="stat card" routerLink="/tasks" [queryParams]="{ status: 'PENDING' }">
+        <span class="stat-value">{{ pendingCount() }}</span>
+        <span class="stat-label">Pending</span>
+      </a>
+      <a class="stat card is-overdue" routerLink="/tasks" [queryParams]="{ status: 'OVERDUE' }">
+        <span class="stat-value">{{ overdueCount() }}</span>
+        <span class="stat-label"><app-icon name="clock" [size]="14" /> Overdue</span>
+      </a>
+      <a class="stat card" routerLink="/tasks" [queryParams]="{ status: 'DONE' }">
+        <span class="stat-value">{{ doneCount() }}</span>
+        <span class="stat-label">Done</span>
+      </a>
+    </section>
+
+    <section class="card stack-sm" aria-labelledby="completion-title">
+      <div class="row completion-head">
+        <h2 id="completion-title">Completed</h2>
+        <strong>{{ completion() }}%</strong>
+      </div>
+      <div class="progress" role="progressbar" aria-labelledby="completion-title" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="completion()">
+        <div class="progress-fill" [style.width.%]="completion()"></div>
+      </div>
+      <p class="muted">{{ doneCount() }} of {{ total() }} tasks done.</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card stack" aria-labelledby="by-category-title">
+        <h2 id="by-category-title">Tasks per category</h2>
+        @if (bars().length === 0) {
+          <p class="muted">No categories yet. <a routerLink="/categories">Create one</a>.</p>
+        } @else {
+          <ul class="bars">
+            @for (row of bars(); track row.category.id) {
+              <li>
+                <div class="bar-label">
+                  <img [src]="imageUrl(row.category.image)" alt="" width="24" height="24" loading="lazy" />
+                  <span>{{ row.category.name }}</span>
+                  <span class="muted bar-count">{{ row.done }} done · {{ row.pending }} pending</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-done" [style.width.%]="share(row.done, row)"></div>
+                  <div class="bar-pending" [style.width.%]="share(row.pending, row)"></div>
+                </div>
+              </li>
+            }
+          </ul>
+          <p class="legend muted" aria-hidden="true">
+            <span class="swatch swatch-done"></span> Done
+            <span class="swatch swatch-pending"></span> Pending
+          </p>
+        }
+      </section>
+
+      <section class="card stack" aria-labelledby="week-title">
+        <h2 id="week-title">Due in the next 7 days</h2>
+        @if (dueThisWeek().length === 0) {
+          <p class="muted">Nothing due this week. Nice.</p>
+        } @else {
+          <ul class="week-list">
+            @for (task of dueThisWeek(); track task.id) {
+              <li>
+                <a [routerLink]="['/tasks', task.id, 'edit']">{{ task.title }}</a>
+                <span class="muted">{{ due(task) }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,19 @@
+# Build output
+backend/target/
+frontend/dist/
+frontend/.angular/
+
+# Dependencies
+node_modules/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env

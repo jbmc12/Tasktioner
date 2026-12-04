@@ -1,0 +1,79 @@
+<div class="page page-narrow">
+  <header class="page-header">
+    <h1>Account</h1>
+  </header>
+
+  @if (user(); as current) {
+    <section class="card profile-card" aria-label="Profile">
+      <img class="profile-avatar" [src]="avatarPreview()" alt="" width="112" height="112" />
+      <div>
+        <h2>{{ current.username }}</h2>
+        <p class="muted">{{ current.email }}</p>
+        <p class="muted">Member since {{ memberSince() }}</p>
+      </div>
+    </section>
+  }
+
+  <form class="card stack" [formGroup]="form" (ngSubmit)="save()" aria-labelledby="prefs-title">
+    <div>
+      <h2 id="prefs-title">Preferences</h2>
+      <p class="muted">Saved to your account, so they follow you to any device.</p>
+    </div>
+
+    <fieldset class="picker">
+      <legend class="field-label legend-spaced">Avatar</legend>
+      @for (avatar of avatars; track avatar.key) {
+        <label>
+          <input type="radio" formControlName="avatar" [value]="avatar.key" />
+          <img [src]="avatarImage(avatar.key)" alt="" width="48" height="48" loading="lazy" />
+          {{ avatar.label }}
+        </label>
+      }
+    </fieldset>
+
+    <fieldset class="segmented-field">
+      <legend class="field-label legend-spaced">Theme</legend>
+      <div class="segmented">
+        @for (theme of themes; track theme.value) {
+          <label>
+            <input type="radio" formControlName="theme" [value]="theme.value" />
+            {{ theme.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="segmented-field">
+      <legend class="field-label legend-spaced">Text size</legend>
+      <div class="segmented">
+        @for (size of fontSizes; track size.value) {
+          <label>
+            <input type="radio" formControlName="fontSize" [value]="size.value" />
+            {{ size.label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="form-actions">
+      @if (saved()) {
+        <p class="badge badge-done" role="status"><app-icon name="check" [size]="16" /> Saved</p>
+      }
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        @if (saving()) {
+          <span class="spinner" aria-hidden="true"></span> Saving…
+        } @else {
+          Save preferences
+        }
+      </button>
+    </div>
+  </form>
+
+  <nav aria-label="Account">
+    <ul class="menu-list">
+      <li><a routerLink="/categories"><app-icon name="tag" /> Categories</a></li>
+      <li><a routerLink="/help"><app-icon name="help" /> Help and about</a></li>
+      <li><button type="button" (click)="signOut()"><app-icon name="logout" /> Sign out</button></li>
+    </ul>
+  </nav>
+</div>

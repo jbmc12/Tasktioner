@@ -1,0 +1,144 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.stat:hover {
+  border-color: var(--primary);
+  color: var(--text);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat.is-overdue .stat-value,
+.stat.is-overdue .stat-label {
+  color: var(--overdue);
+}
+
+.completion-head {
+  justify-content: space-between;
+}
+
+.progress {
+  height: 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-weight: 500;
+}
+
+.bar-label img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.bar-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.bar-track {
+  display: flex;
+  height: 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar-done,
+.swatch-done {
+  background: var(--primary);
+}
+
+.bar-pending,
+.swatch-pending {
+  background: var(--border-strong);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+.week-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.week-list a {
+  font-weight: 600;
+}
+
+.week-list span {
+  font-size: 0.85rem;
+}

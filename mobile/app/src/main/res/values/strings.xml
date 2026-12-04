@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tasktioner</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="loading">Loading…</string>
+
+    <!-- Errors: same wording as the web app -->
+    <string name="error_no_connection">Can\'t reach the server. Check your connection and try again.</string>
+    <string name="error_session_expired">Your session has expired. Please sign in again.</string>
+    <string name="error_wrong_credentials">Wrong username or password.</string>
+    <string name="error_fix_fields">Some fields need fixing.</string>
+    <string name="error_forbidden">You don\'t have permission to do that.</string>
+    <string name="error_not_found">We couldn\'t find what you were looking for.</string>
+    <string name="error_conflict">That value is already in use.</string>
+    <string name="error_server">Something went wrong on the server. Please try again in a moment.</string>
+    <string name="error_request_failed">The request failed (error %1$d). Please try again.</string>
+    <string name="error_unexpected">Something unexpected happened. Please try again.</string>
+
+    <!-- Sign in / create account -->
+    <string name="field_username">Username</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_repeat_password">Repeat password</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="login_title">Sign in</string>
+    <string name="login_subtitle">Welcome back. Your tasks are waiting.</string>
+    <string name="login_submit">Sign in</string>
+    <string name="login_submitting">Signing in…</string>
+    <string name="login_new_here">New here?</string>
+    <string name="login_create_account">Create an account</string>
+    <string name="login_demo_hint">Demo account: demo / demo1234</string>
+    <string name="login_username_required">Enter your username.</string>
+    <string name="login_password_required">Enter your password.</string>
+    <string name="help_and_faq">Help and FAQ</string>
+    <string name="register_title">Create an account</string>
+    <string name="register_subtitle">It takes less than a minute.</string>
+    <string name="register_submit">Create account</string>
+    <string name="register_submitting">Creating account…</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_username_hint">3–50 characters: letters, numbers, . _ -</string>
+    <string name="register_username_required">Choose a username.</string>
+    <string name="register_username_length">Use 3 to 50 characters.</string>
+    <string name="register_username_chars">Use only letters, numbers, dots, dashes and underscores.</string>
+    <string name="register_email_required">Enter your email address.</string>
+    <string name="register_email_invalid">Enter a valid email, like name@example.com.</string>
+    <string name="register_password_hint">At least 8 characters.</string>
+    <string name="register_password_required">Choose a password.</string>
+    <string name="register_password_length">Use 8 to 72 characters.</string>
+    <string name="register_confirm_required">Repeat your password.</string>
+    <string name="register_confirm_mismatch">The passwords don\'t match.</string>
+
+    <!-- Tasks -->
+    <string name="tasks_title">Tasks</string>
+    <string name="tasks_search_placeholder">Search by title</string>
+    <string name="tasks_search_too_long">Search text can be at most %1$d characters.</string>
+    <string name="tasks_searching">Searching…</string>
+    <string name="tasks_load_failed">We couldn\'t load your tasks.</string>
+    <string name="tasks_no_matches">No tasks match these filters.\nSearch looks at task titles only.</string>
+    <string name="tasks_none_yet">You have no tasks yet. Add your first one!</string>
+    <string name="tasks_shorten_search">Shorten the search text to see results.</string>
+    <string name="filter_category">Category: %1$s</string>
+    <string name="status_all">All</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_done">Done</string>
+    <string name="summary_tasks_one">%1$d task</string>
+    <string name="summary_tasks_many">%1$d tasks</string>
+    <string name="summary_results_one">%1$d result</string>
+    <string name="summary_results_many">%1$d results</string>
+    <string name="summary_for">for “%1$s”</string>
+    <string name="summary_in">in %1$s</string>
+    <string name="summary_overdue">%1$d overdue</string>
+    <string name="due_none">No due date</string>
+    <string name="due_today">Today · %1$s</string>
+    <string name="due_tomorrow">Tomorrow · %1$s</string>
+    <string name="due_overdue_one">Overdue · %1$d day late</string>
+    <string name="due_overdue_many">Overdue · %1$d days late</string>
+    <string name="task_new">New task</string>
+    <string name="task_done_checkbox">Done: %1$s</string>
+    <string name="task_marked_done">“%1$s” marked as done.</string>
+    <string name="task_marked_pending">“%1$s” is pending again.</string>
+    <string name="task_update_failed">Couldn\'t update the task. Please try again.</string>
+    <string name="task_deleted">Task deleted.</string>
+    <string name="task_delete_failed">Couldn\'t delete the task. Please try again.</string>
+    <string name="task_delete_title">Delete this task?</string>
+    <string name="task_delete_message">“%1$s” will be deleted for good.</string>
+    <string name="task_delete_confirm">Delete task</string>
+    <string name="task_delete_named">Delete %1$s</string>
+    <string name="task_show_more">Show more</string>
+    <string name="task_show_less">Show less</string>
+    <plurals name="task_count">
+        <item quantity="one">%1$d task</item>
+        <item quantity="other">%1$d tasks</item>
+    </plurals>
+
+    <!-- Task form -->
+    <string name="form_new_title">New task</string>
+    <string name="form_edit_title">Edit task</string>
+    <string name="form_title_label">Title</string>
+    <string name="form_title_placeholder">Add title…</string>
+    <string name="form_title_required">Give the task a title.</string>
+    <string name="form_title_too_long">The title can be at most %1$d characters.</string>
+    <string name="form_description_label">Description (optional)</string>
+    <string name="form_description_placeholder">Add description…</string>
+    <string name="form_description_too_long">The description can be at most %1$d characters.</string>
+    <string name="form_categories_label">Categories (up to %1$d)</string>
+    <string name="form_no_categories">You have no categories yet.</string>
+    <string name="form_create_category">Create one</string>
+    <string name="form_due_label">Due date (optional)</string>
+    <string name="form_due_placeholder">Set date</string>
+    <string name="form_pick_date">Choose a due date</string>
+    <string name="form_remove_date">Remove due date</string>
+    <string name="form_mark_done">Mark as done</string>
+    <string name="form_add_task">Add new task</string>
+    <string name="form_save_changes">Save changes</string>
+    <string name="form_saving">Saving…</string>
+    <string name="form_added">Task “%1$s” added.</string>
+    <string name="form_saved">Changes saved.</string>
+    <string name="form_load_failed">We couldn\'t open this task.</string>
+
+    <!-- Categories -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_subtitle">Group your tasks. A task can belong to several categories.</string>
+    <string name="categories_new">New category</string>
+    <string name="categories_edit">Edit category</string>
+    <string name="categories_add">Add category</string>
+    <string name="categories_name_label">Name</string>
+    <string name="categories_name_required">Give the category a name.</string>
+    <string name="categories_name_too_long">The name can be at most %1$d characters.</string>
+    <string name="categories_picture_label">Picture</string>
+    <string name="categories_empty">No categories yet. Tap “New category” to create one.</string>
+    <string name="categories_load_failed">We couldn\'t load your categories.</string>
+    <string name="categories_created">Category “%1$s” created.</string>
+    <string name="categories_updated">Category updated.</string>
+    <string name="categories_deleted">Category deleted.</string>
+    <string name="categories_delete_failed">Couldn\'t delete the category. Please try again.</string>
+    <string name="categories_delete_title">Delete “%1$s”?</string>
+    <string name="categories_delete_no_tasks">This category has no tasks.</string>
+    <string name="categories_delete_confirm">Delete category</string>
+    <string name="categories_edit_named">Edit %1$s</string>
+    <string name="categories_delete_named">Delete %1$s</string>
+    <plurals name="categories_delete_keeps_tasks">
+        <item quantity="one">Its %1$d task keeps existing, it just won\'t be in this category any more.</item>
+        <item quantity="other">Its %1$d tasks keep existing, they just won\'t be in this category any more.</item>
+    </plurals>
+    <string name="image_study">Study</string>
+    <string name="image_home">Home</string>
+    <string name="image_work">Work</string>
+    <string name="image_health">Health</string>
+    <string name="image_shopping">Shopping</string>
+    <string name="image_travel">Travel</string>
+    <string name="image_money">Money</string>
+    <string name="image_other">Other</string>
+
+    <!-- Account and preferences -->
+    <!-- Overview -->
+    <string name="overview_title">Overview</string>
+    <string name="overview_open">Overview of your progress</string>
+    <string name="overview_refresh">Refresh overview</string>
+    <string name="overview_loading">Loading your progress…</string>
+    <string name="overview_load_failed">We couldn\'t load your progress.</string>
+    <string name="overview_empty">Nothing to show yet. Add some tasks and come back.</string>
+    <string name="overview_total">Tasks</string>
+    <string name="overview_completed">%1$d%% completed</string>
+    <string name="overview_per_category">Tasks per category</string>
+    <string name="overview_no_categories">No categories yet. Create one from Account → Categories.</string>
+    <string name="overview_bar_counts">%1$d of %2$d done</string>
+    <string name="overview_bar_description">%1$s: %2$d done, %3$d pending</string>
+    <string name="overview_due_week">Due in the next 7 days</string>
+    <string name="overview_nothing_due">Nothing due this week. Nice.</string>
+
+    <string name="account_title">Account</string>
+    <string name="account_open">Your account</string>
+    <string name="account_preferences">Preferences</string>
+    <string name="account_help_about">Help and about</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_sign_out_title">Sign out?</string>
+    <string name="account_sign_out_message">You will need your username and password to come back.</string>
+    <string name="prefs_intro">Saved to your account, so they follow you to the web app and any device.</string>
+    <string name="prefs_avatar">Avatar</string>
+    <string name="prefs_theme">Theme</string>
+    <string name="prefs_theme_system">Device</string>
+    <string name="prefs_theme_light">Light</string>
+    <string name="prefs_theme_dark">Dark</string>
+    <string name="prefs_text_size">Text size</string>
+    <string name="prefs_size_small">Small</string>
+    <string name="prefs_size_medium">Medium</string>
+    <string name="prefs_size_large">Large</string>
+    <string name="prefs_save">Save preferences</string>
+    <string name="prefs_saved">Preferences saved to your account.</string>
+    <string name="avatar_fox">Fox</string>
+    <string name="avatar_owl">Owl</string>
+    <string name="avatar_cat">Cat</string>
+    <string name="avatar_frog">Frog</string>
+    <string name="avatar_panda">Panda</string>
+    <string name="avatar_robot">Robot</string>
+
+    <!-- Help -->
+    <string name="help_title">Help</string>
+    <string name="help_search_placeholder">Search help, e.g. overdue, password</string>
+    <string name="help_topics">Topics</string>
+    <string name="help_results">%1$d results for “%2$s”</string>
+    <string name="help_no_results">No help topics match. Try a shorter word.</string>
+    <string name="help_keywords">Keywords: %1$s</string>
+    <string name="help_start_title">Getting started</string>
+    <string name="help_start_body">Tasktioner keeps your tasks, their due dates and categories. Create an account, then press “New task”, write a title and save. You can try everything with the demo account: demo / demo1234.</string>
+    <string name="help_start_keywords">getting started, register, sign up, first task, account</string>
+    <string name="help_account_title">Signing in and your account</string>
+    <string name="help_account_body">Sign in with your username and password. The server gives the app a secure token that lasts 8 hours; after that the app says “Your session has expired” and asks you to sign in again. Your tasks are safe. Sign out from the Account screen.</string>
+    <string name="help_account_keywords">login, sign in, password, session, token, expired, sign out</string>
+    <string name="help_tasks_title">Creating and editing tasks</string>
+    <string name="help_tasks_body">Press “New task”, write a title (required), and optionally a description, up to 5 categories and a due date. Tick the box on a task to mark it as done. Tap a task to edit it; the bin icon deletes it after asking you to confirm.</string>
+    <string name="help_tasks_keywords">new task, add, edit, delete, done, due date</string>
+    <string name="help_search_title">Searching and filtering</string>
+    <string name="help_search_body">Type in “Search by title” and the list updates as you type. All shows everything, Pending shows unfinished tasks, Overdue shows pending tasks whose due date has passed, Done shows finished ones. The Category chip shows one category. Pull down to refresh.</string>
+    <string name="help_search_keywords">search, filter, find, overdue, pending, results, refresh</string>
+    <string name="help_categories_title">Categories</string>
+    <string name="help_categories_body">Categories group tasks, such as Study, Home or Work. Each one has a picture shown next to its tasks. A task can be in up to 5 categories. Deleting a category never deletes its tasks.</string>
+    <string name="help_categories_keywords">category, group, picture, image</string>
+    <string name="help_prefs_title">Profile and preferences</string>
+    <string name="help_prefs_body">From Account → Preferences choose your avatar, the theme (device, light or dark) and the text size. They are saved to your account, so the web app uses them too.</string>
+    <string name="help_prefs_keywords">profile, avatar, theme, dark mode, light mode, text size</string>
+    <string name="help_messages_title">Messages and problems</string>
+    <string name="help_messages_body">“Can\'t reach the server”: check your connection, then press Try again. “Your session has expired”: sign in again. “The username … is already taken”: choose another one. “Give the task a title”: titles are required.</string>
+    <string name="help_messages_keywords">error, problem, message, connection, server</string>
+    <string name="about_title">About Tasktioner</string>
+    <string name="about_body">Version %1$s · Kotlin, Jetpack Compose, Retrofit · same account and data as the web app.</string>
+</resources>

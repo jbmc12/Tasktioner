@@ -1,0 +1,63 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" [routerLink]="auth.isSignedIn() ? '/tasks' : '/login'" aria-label="Tasktioner home">
+      <img src="images/logo.svg" alt="" width="32" height="32" />
+      <span>Tasktioner</span>
+    </a>
+
+    <nav class="mainnav" aria-label="Main">
+      <ul>
+        @for (item of navItems(); track item.path) {
+          <li>
+            <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+              <app-icon [name]="item.icon" [size]="18" />
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div class="topbar-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        [attr.title]="isDark() ? 'Light mode' : 'Dark mode'"
+      >
+        <app-icon [name]="isDark() ? 'sun' : 'moon'" />
+      </button>
+      @if (auth.user(); as user) {
+        <a class="avatar-link" routerLink="/profile" routerLinkActive="active" [attr.aria-label]="'Your profile, ' + user.username">
+          <img [src]="avatar()" alt="" width="36" height="36" />
+        </a>
+      }
+    </div>
+  </div>
+  @if (!online()) {
+    <div class="offline-banner" role="status">
+      <app-icon name="offline" [size]="18" />
+      You're offline. You can read saved tasks; changes need a connection.
+    </div>
+  }
+</header>
+
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <ul>
+    @for (item of navItems(); track item.path) {
+      <li>
+        <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+          <app-icon [name]="item.icon" [size]="22" />
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

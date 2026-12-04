@@ -1,0 +1,187 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Tasks</h1>
+      <p class="subtitle">{{ today }}</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-secondary" (click)="exportCalendar()" [disabled]="state().kind !== 'loaded'">
+        <app-icon name="calendar" [size]="18" /> Add to calendar
+      </button>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Search and filters">
+    <div class="field">
+      <label for="task-search" class="visually-hidden">Search tasks by title</label>
+      <div class="search-box">
+        <app-icon class="search-icon" name="search" />
+        <input
+          #searchInput
+          id="task-search"
+          class="input"
+          type="search"
+          placeholder="Search by title"
+          autocomplete="off"
+          enterkeyhint="search"
+          [value]="text()"
+          (input)="onSearch(searchInput.value)"
+          [attr.aria-invalid]="searchTooLong()"
+          aria-describedby="search-help"
+        />
+        @if (text()) {
+          <button type="button" class="icon-btn" aria-label="Clear search" (click)="clearSearch()">
+            <app-icon name="close" [size]="18" />
+          </button>
+        }
+      </div>
+      @if (searchTooLong()) {
+        <p class="field-error" id="search-help" role="alert">
+          <app-icon name="alert" [size]="16" />Search text can be at most {{ maxSearchLength }} characters.
+        </p>
+      } @else {
+        <p class="field-hint" id="search-help">Searches task titles. Press <kbd>/</kbd> to search, <kbd>n</kbd> for a new task.</p>
+      }
+    </div>
+
+    <div class="filter-row">
+      <div class="field category-field">
+        <label for="category-filter" class="visually-hidden">Category</label>
+        <select id="category-filter" class="select" #categorySelect (change)="onCategoryChange(categorySelect.value)">
+          <option value="" [selected]="categoryId() === null">Category: All</option>
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id" [selected]="categoryId() === category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+
+      <fieldset class="segmented">
+        <legend>Status</legend>
+        @for (option of statusOptions; track option.value) {
+          <label [class.is-overdue]="option.value === 'OVERDUE'">
+            <input type="radio" name="status" [value]="option.value" [checked]="status() === option.value" (change)="status.set(option.value)" />
+            @if (option.value === 'OVERDUE') {
+              <app-icon name="clock" [size]="15" />
+            }
+            {{ option.label }}
+          </label>
+        }
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- What happened with the search: announced to screen readers -->
+  <div class="results-bar" aria-live="polite">
+    @switch (state().kind) {
+      @case ('loading') {
+        <p class="row muted"><span class="spinner" aria-hidden="true"></span> Searching…</p>
+      }
+      @case ('loaded') {
+        <p>
+          <strong>{{ summary() }}</strong>
+          @if (!hasFilters() && overdueCount() > 0) {
+            <span class="badge badge-overdue summary-extra"><app-icon name="clock" [size]="14" /> {{ overdueCount() }} overdue</span>
+          }
+        </p>
+        @if (hasFilters() && tasks().length > 0) {
+          <button type="button" class="btn btn-ghost" (click)="clearFilters()">Clear filters</button>
+        }
+      }
+    }
+  </div>
+
+  @switch (state().kind) {
+    @case ('loading') {
+      <div class="stack-sm" aria-hidden="true">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    }
+    @case ('error') {
+      <div class="alert alert-error" role="alert">
+        <app-icon name="alert" />
+        <div class="alert-body">
+          <strong>We couldn't load your tasks.</strong>
+          <span>{{ loadError() }}</span>
+          <div><button type="button" class="btn btn-secondary" (click)="retry()"><app-icon name="refresh" [size]="18" /> Try again</button></div>
+        </div>
+      </div>
+    }
+    @case ('loaded') {
+      @if (tasks().length === 0) {
+        <div class="empty-state">
+          <app-icon name="search" [size]="40" [strokeWidth]="1.5" />
+          @if (searchTooLong()) {
+            <p>Shorten the search text to see results.</p>
+          } @else if (hasFilters()) {
+            <p>No tasks match these filters.<br />Search looks at task titles only.</p>
+            <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear filters</button>
+          } @else {
+            <p>You have no tasks yet. Add your first one!</p>
+            <a routerLink="/tasks/new" class="btn btn-primary"><app-icon name="plus" [size]="18" /> New task</a>
+          }
+        </div>
+      } @else {
+        <ul class="task-list">
+          @for (task of tasks(); track task.id) {
+            <li class="task-card" [class.is-done]="task.done" [class.is-overdue]="task.overdue">
+              <input
+                type="checkbox"
+                class="checkbox"
+                [checked]="task.done"
+                [disabled]="isBusy(task)"
+                (change)="toggleDone(task)"
+                [attr.aria-label]="'Done: ' + task.title"
+              />
+              <img class="task-image" [src]="imageFor(task)" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <div class="task-body">
+                <h2 class="task-title">{{ task.title }}</h2>
+                @if (task.description) {
+                  <p class="task-description" [class.is-expanded]="isExpanded(task)" [id]="'description-' + task.id">{{ task.description }}</p>
+                  @if (isLongDescription(task.description)) {
+                    <button
+                      type="button"
+                      class="show-more"
+                      [attr.aria-expanded]="isExpanded(task)"
+                      [attr.aria-controls]="'description-' + task.id"
+                      (click)="toggleDescription(task)"
+                    >
+                      {{ isExpanded(task) ? 'Show less' : 'Show more' }}
+                    </button>
+                  }
+                }
+                <p class="task-meta">
+                  @if (task.overdue) {
+                    <span class="badge badge-overdue"><app-icon name="clock" [size]="14" />{{ dueText(task) }}</span>
+                  } @else if (task.done) {
+                    <span class="badge badge-done"><app-icon name="check" [size]="14" />Done</span>
+                  } @else {
+                    <span>{{ dueText(task) }}</span>
+                  }
+                </p>
+                @if (task.categories.length > 0) {
+                  <ul class="chip-list" aria-label="Categories">
+                    @for (category of task.categories; track category.id) {
+                      <li class="chip"><img [src]="imageUrl(category.image)" alt="" width="20" height="20" loading="lazy" />{{ category.name }}</li>
+                    }
+                  </ul>
+                }
+              </div>
+              <div class="task-actions">
+                <a class="icon-btn" [routerLink]="['/tasks', task.id, 'edit']" [attr.aria-label]="'Edit ' + task.title">
+                  <app-icon name="edit" [size]="18" />
+                </a>
+                <button type="button" class="icon-btn danger" [attr.aria-label]="'Delete ' + task.title" [disabled]="isBusy(task)" (click)="deleteTask(task)">
+                  <app-icon name="trash" [size]="18" />
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+
+  <a routerLink="/tasks/new" class="btn btn-primary fab"><app-icon name="plus" /> New task</a>
+</div>

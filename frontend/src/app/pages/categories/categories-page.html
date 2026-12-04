@@ -1,0 +1,98 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Categories</h1>
+      <p class="subtitle">Group your tasks. A task can belong to several categories.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="card stack" aria-labelledby="category-form-title">
+      <h2 id="category-form-title">{{ editingId() === null ? 'New category' : 'Edit category' }}</h2>
+
+      @if (formError(); as message) {
+        <div class="alert alert-error" role="alert">
+          <app-icon name="alert" />
+          <div class="alert-body">{{ message }}</div>
+        </div>
+      }
+
+      <form class="stack" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="field">
+          <label class="field-label" for="category-name">Name</label>
+          <input id="category-name" class="input" formControlName="name" placeholder="e.g. Study" maxlength="60"
+            [attr.aria-invalid]="!!nameError()"
+            [attr.aria-describedby]="nameError() ? 'category-name-error' : null" />
+          @if (nameError(); as message) {
+            <p class="field-error" id="category-name-error"><app-icon name="alert" [size]="16" />{{ message }}</p>
+          }
+        </div>
+
+        <fieldset class="picker">
+          <legend class="field-label picker-legend">Picture</legend>
+          @for (image of images; track image.key) {
+            <label>
+              <input type="radio" formControlName="image" [value]="image.key" />
+              <img [src]="imageUrl(image.key)" alt="" width="48" height="48" loading="lazy" />
+              {{ image.label }}
+            </label>
+          }
+        </fieldset>
+
+        <div class="form-actions">
+          @if (editingId() !== null) {
+            <button type="button" class="btn btn-ghost" (click)="cancelEdit()">Cancel</button>
+          }
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner" aria-hidden="true"></span> Saving…
+            } @else {
+              <app-icon [name]="editingId() === null ? 'plus' : 'check'" [size]="18" />
+              {{ editingId() === null ? 'Add category' : 'Save changes' }}
+            }
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stack-sm" aria-labelledby="category-list-title">
+      <h2 id="category-list-title">Your categories</h2>
+      @if (loading()) {
+        <p class="row muted" role="status"><span class="spinner" aria-hidden="true"></span> Loading categories…</p>
+      } @else if (loadError(); as message) {
+        <div class="alert alert-error" role="alert">
+          <app-icon name="alert" />
+          <div class="alert-body">
+            <span>{{ message }}</span>
+            <div><button type="button" class="btn btn-secondary" (click)="load()"><app-icon name="refresh" [size]="18" /> Try again</button></div>
+          </div>
+        </div>
+      } @else if (categories().length === 0) {
+        <div class="empty-state">
+          <app-icon name="tag" [size]="40" [strokeWidth]="1.5" />
+          <p>No categories yet. Create one with the form.</p>
+        </div>
+      } @else {
+        <ul class="category-list">
+          @for (category of categories(); track category.id) {
+            <li class="category-item" [class.is-editing]="editingId() === category.id">
+              <img [src]="imageUrl(category.image)" alt="" width="44" height="44" loading="lazy" />
+              <div class="category-text">
+                <h3>{{ category.name }}</h3>
+                <a class="muted" [routerLink]="['/tasks']" [queryParams]="{ category: category.id }">
+                  {{ category.taskCount }} {{ category.taskCount === 1 ? 'task' : 'tasks' }}
+                </a>
+              </div>
+              <button type="button" class="icon-btn" [attr.aria-label]="'Edit ' + category.name" (click)="startEdit(category)">
+                <app-icon name="edit" [size]="18" />
+              </button>
+              <button type="button" class="icon-btn danger" [attr.aria-label]="'Delete ' + category.name" (click)="remove(category)">
+                <app-icon name="trash" [size]="18" />
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</div>

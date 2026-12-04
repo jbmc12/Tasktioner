@@ -1,0 +1,104 @@
+/* =========================================================================
+   Design tokens — every colour, radius and spacing value lives here.
+   Dark is the default (as in the Figma prototype); light overrides it.
+   ========================================================================= */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand */
+  --brand: #5b2a86;
+  --brand-soft: #c9bdf7;
+
+  /* Surfaces */
+  --bg: #111113;
+  --surface: #1c1c21;
+  --surface-2: #26262d;
+  --surface-3: #303039;
+  --border: #3a3a44;
+  --border-strong: #55556a;
+
+  /* Text */
+  --text: #f2f2f5;
+  --text-muted: #b0b0bd;
+
+  /* Actions */
+  --primary: #b4a8f5;
+  --primary-hover: #c6bcfa;
+  --primary-active: #a296ec;
+  --on-primary: #1a1433;
+  --focus-ring: #e0d9ff;
+
+  /* Meaning — always paired with an icon or text, never colour alone */
+  --danger: #ff9b9b;
+  --danger-surface: #3a1f23;
+  --overdue: #ffad75;
+  --overdue-surface: #3a2617;
+  --success: #86e0a3;
+  --success-surface: #1b3324;
+  --info: #9cc3ff;
+  --info-surface: #1b2840;
+
+  /* Shape and rhythm (8px grid) */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --control-height: 2.75rem; /* 44px minimum touch target */
+  --content-width: 60rem;
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --transition: 150ms ease;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --brand-soft: #5b2a86;
+
+  --bg: #f6f5fa;
+  --surface: #ffffff;
+  --surface-2: #efedf7;
+  --surface-3: #e4e1f0;
+  --border: #d9d5e8;
+  --border-strong: #a9a3c4;
+
+  --text: #18171f;
+  --text-muted: #55536a;
+
+  --primary: #5b3fd1;
+  --primary-hover: #4d33bd;
+  --primary-active: #4129a6;
+  --on-primary: #ffffff;
+  --focus-ring: #5b3fd1;
+
+  --danger: #b3261e;
+  --danger-surface: #fdeceb;
+  --overdue: #a8400b;
+  --overdue-surface: #fdf0e7;
+  --success: #1e7a3c;
+  --success-surface: #e8f6ed;
+  --info: #1f5fbf;
+  --info-surface: #e9f1fd;
+
+  --shadow: 0 6px 24px rgba(30, 20, 60, 0.12);
+}
+
+/* User preference: font size (stored in the profile) */
+:root[data-font-size='SMALL'] {
+  font-size: 87.5%;
+}
+:root[data-font-size='MEDIUM'] {
+  font-size: 100%;
+}
+:root[data-font-size='LARGE'] {
+  font-size: 112.5%;
+}

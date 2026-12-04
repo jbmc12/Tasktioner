@@ -1,0 +1,102 @@
+<div class="page page-narrow">
+  <a routerLink="/tasks" class="back-link"><app-icon name="back" [size]="18" /> Tasks</a>
+
+  <header class="page-header">
+    <h1>{{ isEdit() ? 'Edit task' : 'New task' }}</h1>
+    @if (isEdit() && !loading() && !loadError()) {
+      <button type="button" class="btn btn-danger" (click)="delete()" [disabled]="saving()">
+        <app-icon name="trash" [size]="18" /> Delete
+      </button>
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="row muted" role="status"><span class="spinner" aria-hidden="true"></span> Loading…</p>
+  } @else if (loadError(); as message) {
+    <div class="alert alert-error" role="alert">
+      <app-icon name="alert" />
+      <div class="alert-body">
+        <strong>We couldn't open this task.</strong>
+        <span>{{ message }}</span>
+        <div><a routerLink="/tasks" class="btn btn-secondary">Back to tasks</a></div>
+      </div>
+    </div>
+  } @else {
+    @if (serverError(); as message) {
+      <div class="alert alert-error" role="alert">
+        <app-icon name="alert" />
+        <div class="alert-body">{{ message }}</div>
+      </div>
+    }
+
+    <form class="stack" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="field">
+        <label class="field-label" for="task-title">Title</label>
+        <input id="task-title" class="input" formControlName="title" placeholder="Add title…" maxlength="150"
+          [attr.aria-invalid]="!!titleError()"
+          [attr.aria-describedby]="titleError() ? 'task-title-error' : null" />
+        @if (titleError(); as message) {
+          <p class="field-error" id="task-title-error"><app-icon name="alert" [size]="16" />{{ message }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="task-description">Description <span class="optional">(optional)</span></label>
+        <textarea id="task-description" class="textarea" formControlName="description" placeholder="Add description…" #description
+          (input)="onDescriptionInput(description.value)"
+          [attr.aria-invalid]="!!descriptionError()"
+          aria-describedby="task-description-count"></textarea>
+        @if (descriptionError(); as message) {
+          <p class="field-error" id="task-description-count"><app-icon name="alert" [size]="16" />{{ message }}</p>
+        } @else {
+          <p class="field-hint" id="task-description-count">{{ descriptionLength() }} / 1000</p>
+        }
+      </div>
+
+      <fieldset class="field category-picker">
+        <legend class="field-label">Categories <span class="optional">(up to {{ maxCategories }})</span></legend>
+        @if (categories().length === 0) {
+          <p class="field-hint">You have no categories yet. <a routerLink="/categories">Create one</a> to group your tasks.</p>
+        } @else {
+          <div class="category-options">
+            @for (category of categories(); track category.id) {
+              <label class="category-option" [class.is-selected]="isSelected(category)">
+                <input type="checkbox" class="checkbox" [checked]="isSelected(category)"
+                  [disabled]="!isSelected(category) && !canSelectMore()"
+                  (change)="toggleCategory(category)" />
+                <img [src]="imageUrl(category.image)" alt="" width="28" height="28" loading="lazy" />
+                {{ category.name }}
+              </label>
+            }
+          </div>
+        }
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="task-due">Due date <span class="optional">(optional)</span></label>
+        <input id="task-due" class="input" type="date" formControlName="dueDate"
+          [attr.aria-invalid]="!!dueDateError()"
+          [attr.aria-describedby]="dueDateError() ? 'task-due-error' : null" />
+        @if (dueDateError(); as message) {
+          <p class="field-error" id="task-due-error"><app-icon name="alert" [size]="16" />{{ message }}</p>
+        }
+      </div>
+
+      <label class="check-row" for="task-done">
+        <span>Mark as done</span>
+        <input id="task-done" type="checkbox" class="checkbox" formControlName="done" />
+      </label>
+
+      <div class="form-actions">
+        <a routerLink="/tasks" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="saving()">
+          @if (saving()) {
+            <span class="spinner" aria-hidden="true"></span> Saving…
+          } @else {
+            {{ isEdit() ? 'Save changes' : 'Add new task' }}
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>
