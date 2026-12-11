@@ -184,6 +184,13 @@
     <string name="account_sign_out">Sign out</string>
     <string name="account_sign_out_title">Sign out?</string>
     <string name="account_sign_out_message">You will need your username and password to come back.</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_title">Delete your account?</string>
+    <string name="account_delete_message">Your account, all your tasks and all your categories will be deleted for good. This cannot be undone.</string>
+    <string name="account_delete_password">Type your password to confirm</string>
+    <string name="account_delete_password_required">Enter your password to confirm.</string>
+    <string name="account_deleting">Deleting…</string>
+    <string name="login_account_deleted">Your account and all its tasks and categories were deleted.</string>
     <string name="prefs_intro">Saved to your account, so they follow you to the web app and any device.</string>
     <string name="prefs_avatar">Avatar</string>
     <string name="prefs_theme">Theme</string>
@@ -214,8 +221,8 @@
     <string name="help_start_body">Tasktioner keeps your tasks, their due dates and categories. Create an account, then press “New task”, write a title and save. You can try everything with the demo account: demo / demo1234.</string>
     <string name="help_start_keywords">getting started, register, sign up, first task, account</string>
     <string name="help_account_title">Signing in and your account</string>
-    <string name="help_account_body">Sign in with your username and password. The server gives the app a secure token that lasts 8 hours; after that the app says “Your session has expired” and asks you to sign in again. Your tasks are safe. Sign out from the Account screen.</string>
-    <string name="help_account_keywords">login, sign in, password, session, token, expired, sign out</string>
+    <string name="help_account_body">Sign in with your username and password. The server gives the app a secure token that lasts 8 hours; after that the app says “Your session has expired” and asks you to sign in again. Your tasks are safe. Sign out from the Account screen. To delete your account with all your tasks and categories, press “Delete account” at the bottom of the Account screen and type your password; this cannot be undone.</string>
+    <string name="help_account_keywords">login, sign in, password, session, token, expired, sign out, delete account, remove account</string>
     <string name="help_tasks_title">Creating and editing tasks</string>
     <string name="help_tasks_body">Press “New task”, write a title (required), and optionally a description, up to 5 categories and a due date. Tick the box on a task to mark it as done. Tap a task to edit it; the bin icon deletes it after asking you to confirm.</string>
     <string name="help_tasks_keywords">new task, add, edit, delete, done, due date</string>

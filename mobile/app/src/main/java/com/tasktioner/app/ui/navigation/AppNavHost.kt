@@ -63,6 +63,7 @@ fun AppNavHost(session: Session?, sessionStore: SessionStore, navController: Nav
         composable<Login> { entry ->
             LoginScreen(
                 sessionExpired = entry.toRoute<Login>().sessionExpired,
+                accountDeleted = entry.toRoute<Login>().accountDeleted,
                 onSignedIn = ::goHomeClearingBackStack,
                 onCreateAccount = { navController.navigate(Register) },
                 onHelp = { navController.navigate(Help) },
@@ -104,6 +105,10 @@ fun AppNavHost(session: Session?, sessionStore: SessionStore, navController: Nav
                 onSignOut = {
                     sessionStore.clear()
                     navController.navigate(Login()) { popUpTo(navController.graph.id) { inclusive = true } }
+                },
+                onAccountDeleted = {
+                    // Nothing signed-in may stay on the back stack: the account no longer exists
+                    navController.navigate(Login(accountDeleted = true)) { popUpTo(navController.graph.id) { inclusive = true } }
                 },
             )
         }

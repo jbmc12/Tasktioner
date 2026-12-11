@@ -46,19 +46,40 @@ export const HELP_TOPICS: HelpTopic[] = [
           'On the Tasks screen, press "New task" (or the n key on a keyboard).',
           'Write a title, pick a due date if it has one, and press "Add new task".',
         ],
-        image: { src: 'help/tasks-list.webp', alt: 'The Tasks screen with a search box, status filters and a list of tasks', width: 390, height: 844 },
+        image: {
+          src: 'help/tasks-list.webp',
+          alt: 'The Tasks screen with a search box, status filters and a list of tasks',
+          width: 390,
+          height: 844,
+        },
       },
       {
         heading: 'Trying it without an account',
-        paragraphs: ['A demo account is available: username demo, password demo1234. It already has categories and tasks.'],
+        paragraphs: [
+          'A demo account is available: username demo, password demo1234. It already has categories and tasks.',
+        ],
       },
     ],
   },
   {
     slug: 'account',
     title: 'Signing in and your account',
-    summary: 'Signing in, why you are sometimes asked to sign in again, and signing out.',
-    keywords: ['login', 'sign in', 'password', 'session', 'token', 'expired', 'sign out', 'logout', 'username taken'],
+    summary:
+      'Signing in, why you are sometimes asked to sign in again, signing out and deleting your account.',
+    keywords: [
+      'login',
+      'sign in',
+      'password',
+      'session',
+      'token',
+      'expired',
+      'sign out',
+      'logout',
+      'username taken',
+      'delete account',
+      'remove account',
+      'close account',
+    ],
     sections: [
       {
         heading: 'Signing in',
@@ -81,7 +102,16 @@ export const HELP_TOPICS: HelpTopic[] = [
       },
       {
         heading: 'Signing out',
-        paragraphs: ['Open your avatar at the top right, then "Sign out". Do this on shared computers.'],
+        paragraphs: [
+          'Open your avatar at the top right, then "Sign out". Do this on shared computers.',
+        ],
+      },
+      {
+        heading: 'Deleting your account',
+        paragraphs: [
+          'Open your avatar at the top right. At the bottom of the Account page, press "Delete my account…", type your password and confirm.',
+          'Your account, all your tasks and all your categories are deleted for good; this cannot be undone. The password is asked again so nobody can do it with one click on an unlocked computer.',
+        ],
       },
     ],
   },
@@ -89,7 +119,17 @@ export const HELP_TOPICS: HelpTopic[] = [
     slug: 'tasks',
     title: 'Creating and editing tasks',
     summary: 'Adding, changing, completing and deleting tasks.',
-    keywords: ['new task', 'add', 'edit', 'delete', 'done', 'complete', 'due date', 'description', 'shortcut'],
+    keywords: [
+      'new task',
+      'add',
+      'edit',
+      'delete',
+      'done',
+      'complete',
+      'due date',
+      'description',
+      'shortcut',
+    ],
     sections: [
       {
         heading: 'Adding a task',
@@ -122,7 +162,16 @@ export const HELP_TOPICS: HelpTopic[] = [
     slug: 'search',
     title: 'Searching and filtering',
     summary: 'Finding tasks by title, status and category, and what the messages mean.',
-    keywords: ['search', 'filter', 'find', 'overdue', 'pending', 'results', 'no results', 'clear filters'],
+    keywords: [
+      'search',
+      'filter',
+      'find',
+      'overdue',
+      'pending',
+      'results',
+      'no results',
+      'clear filters',
+    ],
     sections: [
       {
         heading: 'Search by title',
@@ -136,7 +185,12 @@ export const HELP_TOPICS: HelpTopic[] = [
           'All shows everything. Pending shows tasks not done yet. Overdue shows pending tasks whose due date has passed; they are marked with a clock and the word "Overdue", for example "Overdue · 2 days late". Done shows finished tasks.',
           'The category menu shows only the tasks in one category. Filters combine with the search.',
         ],
-        image: { src: 'help/search-overdue.webp', alt: 'A search for "pgl" with the Overdue filter selected, showing one result', width: 390, height: 844 },
+        image: {
+          src: 'help/search-overdue.webp',
+          alt: 'A search for "pgl" with the Overdue filter selected, showing one result',
+          width: 390,
+          height: 844,
+        },
       },
       {
         heading: 'What the messages mean',
@@ -165,7 +219,9 @@ export const HELP_TOPICS: HelpTopic[] = [
       },
       {
         heading: 'Deleting a category',
-        paragraphs: ['Deleting a category never deletes tasks. They simply stop being in that category.'],
+        paragraphs: [
+          'Deleting a category never deletes tasks. They simply stop being in that category.',
+        ],
       },
     ],
   },
@@ -173,7 +229,16 @@ export const HELP_TOPICS: HelpTopic[] = [
     slug: 'preferences',
     title: 'Profile and preferences',
     summary: 'Avatar, dark or light mode and text size, saved to your account.',
-    keywords: ['profile', 'avatar', 'theme', 'dark mode', 'light mode', 'text size', 'font size', 'accessibility'],
+    keywords: [
+      'profile',
+      'avatar',
+      'theme',
+      'dark mode',
+      'light mode',
+      'text size',
+      'font size',
+      'accessibility',
+    ],
     sections: [
       {
         paragraphs: [
@@ -223,7 +288,15 @@ export const HELP_TOPICS: HelpTopic[] = [
     slug: 'messages',
     title: 'Messages and problems',
     summary: 'What each error message means and what to do.',
-    keywords: ['error', 'problem', 'message', 'troubleshooting', 'server', 'not found', 'connection'],
+    keywords: [
+      'error',
+      'problem',
+      'message',
+      'troubleshooting',
+      'server',
+      'not found',
+      'connection',
+    ],
     sections: [
       {
         paragraphs: [

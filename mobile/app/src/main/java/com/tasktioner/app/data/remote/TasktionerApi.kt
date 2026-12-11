@@ -4,6 +4,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.HTTP
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -33,6 +34,13 @@ interface TasktionerApi {
     /** Saves avatar, theme and text size. */
     @PUT("profile/preferences")
     suspend fun updatePreferences(@Body body: PreferencesRequest): Profile
+
+    /**
+     * Deletes the account with all its tasks and categories (204, no body).
+     * `@HTTP(hasBody = true)` instead of `@DELETE`: Retrofit's `@DELETE` refuses a body, and this one needs the password.
+     */
+    @HTTP(method = "DELETE", path = "profile", hasBody = true)
+    suspend fun deleteAccount(@Body body: DeleteAccountRequest): Response<Unit>
 
     /** The user's categories, A-Z, with task counts. */
     @GET("categories")

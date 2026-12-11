@@ -50,6 +50,7 @@ All except `/api/auth/**` need `Authorization: Bearer <token>`.
 | POST | `/api/auth/login` | `{username, password}` | 200 `{token, expiresAt, user}` | 401 wrong credentials |
 | GET | `/api/profile` | | 200 profile | 401 |
 | PUT | `/api/profile/preferences` | `{avatar, theme, fontSize}` | 200 profile | 400 |
+| DELETE | `/api/profile` | `{password}` | 204 — account, its tasks and its categories deleted | 400 empty or **wrong password** (`errors.password`) |
 | GET | `/api/categories` | | 200 `[{id, name, image, taskCount}]` | |
 | POST | `/api/categories` | `{name, image}` | 201 | 400, 409 duplicate name |
 | PUT | `/api/categories/{id}` | `{name, image}` | 200 | 400, 404, 409 |
@@ -68,9 +69,9 @@ A task in JSON:
 
 ```json
 {
-  "id": 12, "title": "AED - Maven setup notes", "description": "POM, standard folders…",
-  "dueDate": "2026-12-01", "done": false, "overdue": false, "createdAt": "2026-11-29T18:20:31.123Z",
-  "categories": [{ "id": 2, "name": "Study", "image": "study" }]
+   "id": 12, "title": "AED - Maven setup notes", "description": "POM, standard folders…",
+   "dueDate": "2026-12-01", "done": false, "overdue": false, "createdAt": "2026-11-29T18:20:31.123Z",
+   "categories": [{ "id": 2, "name": "Study", "image": "study" }]
 }
 ```
 
@@ -78,7 +79,7 @@ An error in JSON (same shape for every error):
 
 ```json
 { "type": "about:blank", "title": "Bad Request", "status": 400,
-  "detail": "Some fields need fixing.", "errors": { "title": "Title is required." } }
+   "detail": "Some fields need fixing.", "errors": { "title": "Title is required." } }
 ```
 
 ## For the Android app

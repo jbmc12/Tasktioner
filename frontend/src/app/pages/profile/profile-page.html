@@ -76,4 +76,41 @@
       <li><button type="button" (click)="signOut()"><app-icon name="logout" /> Sign out</button></li>
     </ul>
   </nav>
+
+  <section class="card stack danger-zone" aria-labelledby="delete-title">
+    <div>
+      <h2 id="delete-title">Delete account</h2>
+      <p class="muted">Deletes your account with all your tasks and categories. This cannot be undone.</p>
+    </div>
+    @if (!deleteOpen()) {
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" (click)="openDelete()">
+          <app-icon name="trash" [size]="18" /> Delete my account…
+        </button>
+      </div>
+    } @else {
+      <form class="stack" (submit)="$event.preventDefault(); deleteAccount()" novalidate>
+        <div class="field">
+          <label class="field-label" for="delete-password">Type your password to confirm</label>
+          <input id="delete-password" class="input" type="password" autocomplete="current-password"
+                 [formControl]="deletePassword" (input)="deleteError.set(null)"
+                 [attr.aria-invalid]="!!deleteError()"
+                 [attr.aria-describedby]="deleteError() ? 'delete-password-error' : null" />
+          @if (deleteError(); as message) {
+            <p class="field-error" id="delete-password-error"><app-icon name="alert" [size]="16" />{{ message }}</p>
+          }
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" (click)="cancelDelete()">Cancel</button>
+          <button type="submit" class="btn btn-danger" [disabled]="deleting()">
+            @if (deleting()) {
+              <span class="spinner" aria-hidden="true"></span> Deleting…
+            } @else {
+              Delete account
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </section>
 </div>

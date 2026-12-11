@@ -62,7 +62,7 @@ IntelliJ **Tools → Generate JavaDoc…** (details in [SETUP.md](SETUP.md#9-rea
 | `/tasks/new`, `/tasks/:id/edit` | Task form | signed in |
 | `/categories` | Manage categories (name + picture) | signed in |
 | `/overview` | Progress: totals, % done, tasks per category, due this week | signed in |
-| `/profile` | Account + preferences (avatar, theme, text size) | signed in |
+| `/profile` | Account + preferences (avatar, theme, text size) + delete account | signed in |
 | `/help`, `/help/:topic` | Help centre: search, topics, A–Z index | everyone |
 | anything else | Page not found | everyone |
 

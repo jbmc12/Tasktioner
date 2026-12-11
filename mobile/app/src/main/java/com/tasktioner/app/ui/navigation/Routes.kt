@@ -10,9 +10,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object Splash
 
-/** Sign-in screen. [sessionExpired] shows "your session expired" when the server rejected the token. */
+/**
+ * Sign-in screen. [sessionExpired] shows "your session expired" when the server rejected the token;
+ * [accountDeleted] confirms that the account was just deleted.
+ */
 @Serializable
-data class Login(val sessionExpired: Boolean = false)
+data class Login(val sessionExpired: Boolean = false, val accountDeleted: Boolean = false)
 
 /** Create-account screen. */
 @Serializable

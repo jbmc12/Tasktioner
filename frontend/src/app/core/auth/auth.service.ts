@@ -16,7 +16,7 @@ interface Session {
 }
 
 /** Why the user was signed out: "expired" shows an explanation on the sign-in page. */
-export type LogoutReason = 'expired' | 'signed-out';
+export type LogoutReason = 'expired' | 'deleted' | 'signed-out';
 
 /**
  * Keeps the signed-in user's token. The token is a JWT signed by the backend;
@@ -42,12 +42,10 @@ export class AuthService {
    * @returns the profile; errors arrive as {@link AppError} (wrong credentials → 401 message)
    */
   login(username: string, password: string): Observable<Profile> {
-    return this.http
-      .post<AuthResponse>(`${this.apiUrl}/auth/login`, { username, password })
-      .pipe(
-        tap((response) => this.startSession(response)),
-        map((response) => response.user),
-      );
+    return this.http.post<AuthResponse>(`${this.apiUrl}/auth/login`, { username, password }).pipe(
+      tap((response) => this.startSession(response)),
+      map((response) => response.user),
+    );
   }
 
   /** POST /api/auth/register: creates the account and signs in with it straight away. */
@@ -84,11 +82,11 @@ export class AuthService {
   /**
    * Signs out and goes to /login.
    *
-   * @param reason "expired" adds ?reason=expired so the sign-in page explains what happened
+   * @param reason "expired" or "deleted" is added as ?reason= so the sign-in page explains what happened
    */
   logout(reason: LogoutReason = 'signed-out'): void {
     this.clearSession();
-    const queryParams = reason === 'expired' ? { reason } : {};
+    const queryParams = reason === 'signed-out' ? {} : { reason };
     void this.router.navigate(['/login'], { queryParams });
   }
 

@@ -20,11 +20,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -65,6 +67,7 @@ import com.tasktioner.app.ui.components.ConfirmDialog
  *
  * @param profile the signed-in user's profile (null only for a moment while signing out)
  * @param onSignOut called after the user confirms; navigation clears the session and goes to sign in
+ * @param onAccountDeleted called after the account was deleted (the session is already gone)
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,8 +79,10 @@ fun AccountScreen(
     onCategories: () -> Unit,
     onHelp: () -> Unit,
     onSignOut: () -> Unit,
+    onAccountDeleted: () -> Unit,
 ) {
     var confirmSignOut by rememberSaveable { mutableStateOf(false) }
+    var showDeleteAccount by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -113,6 +118,19 @@ fun AccountScreen(
             MenuButton(R.drawable.ic_tag, stringResource(R.string.categories_title), onCategories)
             MenuButton(R.drawable.ic_help, stringResource(R.string.account_help_about), onHelp)
             MenuButton(R.drawable.ic_logout, stringResource(R.string.account_sign_out)) { confirmSignOut = true }
+            // Set apart and in the error color, so it isn't tapped by mistake
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = { showDeleteAccount = true },
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.error),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+            ) {
+                AppIcon(R.drawable.ic_delete)
+                Text(stringResource(R.string.account_delete), modifier = Modifier.padding(start = 12.dp))
+            }
             Spacer(Modifier.height(24.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Image(painterResource(R.drawable.logo), contentDescription = null, modifier = Modifier.size(48.dp))
@@ -131,6 +149,15 @@ fun AccountScreen(
                 onSignOut()
             },
             onDismiss = { confirmSignOut = false },
+        )
+    }
+    if (showDeleteAccount) {
+        DeleteAccountDialog(
+            onDismiss = { showDeleteAccount = false },
+            onDeleted = {
+                showDeleteAccount = false
+                onAccountDeleted()
+            },
         )
     }
 }

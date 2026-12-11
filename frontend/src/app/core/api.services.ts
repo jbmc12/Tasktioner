@@ -2,7 +2,15 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './api-url';
-import { Category, CategoryInput, Preferences, Profile, Task, TaskInput, TaskQuery } from './models';
+import {
+  Category,
+  CategoryInput,
+  Preferences,
+  Profile,
+  Task,
+  TaskInput,
+  TaskQuery,
+} from './models';
 
 /**
  * Calls to /api/tasks. Each method returns a cold Observable: nothing is sent until someone subscribes.
@@ -92,5 +100,13 @@ export class ProfileService {
   /** PUT /api/profile/preferences — avatar, theme and text size. */
   updatePreferences(preferences: Preferences): Observable<Profile> {
     return this.http.put<Profile>(`${this.url}/preferences`, preferences);
+  }
+
+  /**
+   * DELETE /api/profile — deletes the account with all its tasks and categories. The password is sent
+   * in the body to confirm. A wrong password answers 400 with the message under `fieldErrors.password`.
+   */
+  deleteAccount(password: string): Observable<void> {
+    return this.http.delete<void>(this.url, { body: { password } });
   }
 }

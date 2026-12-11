@@ -3,6 +3,7 @@ package com.tasktioner.app.data
 import com.tasktioner.app.R
 import com.tasktioner.app.data.remote.Category
 import com.tasktioner.app.data.remote.CategoryRequest
+import com.tasktioner.app.data.remote.DeleteAccountRequest
 import com.tasktioner.app.data.remote.DoneRequest
 import com.tasktioner.app.data.remote.LoginRequest
 import com.tasktioner.app.data.remote.PreferencesRequest
@@ -86,6 +87,15 @@ class TasktionerRepository(
     /** Saves avatar, theme and text size; the stored profile is updated so the app restyles immediately. */
     suspend fun savePreferences(request: PreferencesRequest): ApiResult<Profile> =
         call { api.updatePreferences(request) }.onSuccess { sessionStore.updateProfile(it) }
+
+    /**
+     * Deletes the account with all its tasks and categories, then removes the session from the device.
+     *
+     * @param password the account's password, typed again to confirm
+     * @return success, or a failure whose `fieldErrors["password"]` says the password is wrong (400)
+     */
+    suspend fun deleteAccount(password: String): ApiResult<Unit> =
+        call { api.deleteAccount(DeleteAccountRequest(password)).orThrow() }.onSuccess { sessionStore.clear() }
 
     /**
      * Searches the user's tasks. The filtering happens on the backend.

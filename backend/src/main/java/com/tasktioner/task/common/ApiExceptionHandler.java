@@ -101,7 +101,20 @@ public class ApiExceptionHandler {
     }
 
     /**
-     * Login with a wrong username or password.
+     * One field rejected by the server's own rules (e.g. a wrong password when deleting the account).
+     *
+     * @param ex the exception, carrying the field name and message
+     * @return {@code 400} with an {@code errors} map holding that one field, like a validation failure
+     */
+    @ExceptionHandler(FieldErrorException.class)
+    ProblemDetail handleFieldError(FieldErrorException ex) {
+        ProblemDetail problem = problem(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setProperty("errors", Map.of(ex.getField(), ex.getMessage()));
+        return problem;
+    }
+
+    /**
+     * Wrong username or password when signing in.
      *
      * @param ex the exception thrown by {@code AuthService}
      * @return {@code 401} with the exception's message
