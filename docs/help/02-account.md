@@ -1,12 +1,12 @@
 ---
 title: Signing in and your account
-keywords: [login, sign in, password, session, token, expired, sign out, logout, username taken]
+keywords: [login, sign in, password, session, token, expired, sign out, logout, username taken, delete account, remove account, close account]
 order: 2
 ---
 
 # Signing in and your account
 
-_Signing in, why you are sometimes asked to sign in again, and signing out._
+_Signing in, why you are sometimes asked to sign in again, signing out and deleting your account._
 
 ## Signing in
 
@@ -26,4 +26,10 @@ Usernames and emails are unique. If someone already uses the one you chose, the 
 
 Open your avatar at the top right, then "Sign out". Do this on shared computers.
 
-**Keywords:** login, sign in, password, session, token, expired, sign out, logout, username taken
+## Deleting your account
+
+Open your avatar at the top right. At the bottom of the Account page, press "Delete my account…", type your password and confirm. In the Android app, the "Delete account" button is at the bottom of the Account screen.
+
+Your account, all your tasks and all your categories are deleted for good; this cannot be undone. The password is asked again so nobody can do it with one click on an unlocked computer.
+
+**Keywords:** login, sign in, password, session, token, expired, sign out, logout, username taken, delete account, remove account, close account

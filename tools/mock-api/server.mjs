@@ -105,6 +105,17 @@ function handle(method, path, query, body, req) {
     Object.assign(user, { avatar: body.avatar, theme: body.theme, fontSize: body.fontSize });
     return { status: 200, body: profileOf(user) };
   }
+  if (method === 'DELETE' && path === '/api/profile') {
+    // Same rules as AccountDeletionService: password again, then tasks -> categories -> user
+    if (!body.password) return problem(400, 'Some fields need fixing.', { password: 'Enter your password to confirm.' });
+    if (body.password !== user.password) return problem(400, "That password isn't right.", { password: "That password isn't right." });
+    const keep = (list, owned) => list.splice(0, list.length, ...list.filter((item) => !owned(item)));
+    keep(tasks, (t) => t.ownerId === user.id);
+    keep(categories, (c) => c.ownerId === user.id);
+    users.splice(users.indexOf(user), 1);
+    for (const [token, session] of tokens) if (session.userId === user.id) tokens.delete(token);
+    return { status: 204, body: null };
+  }
 
   if (path === '/api/categories' && method === 'GET') {
     return { status: 200, body: categories.filter((c) => c.ownerId === user.id).sort((a, b) => a.name.localeCompare(b.name)).map(categoryOut) };

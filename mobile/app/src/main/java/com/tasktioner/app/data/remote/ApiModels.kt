@@ -44,6 +44,10 @@ data class Profile(
 @Serializable
 data class PreferencesRequest(val avatar: String, val theme: Theme, val fontSize: FontSize)
 
+/** Body of DELETE /api/profile: the password, typed again to confirm. */
+@Serializable
+data class DeleteAccountRequest(val password: String)
+
 /** The short form of a category shown on a task. */
 @Serializable
 data class CategorySummary(val id: Long, val name: String, val image: String)

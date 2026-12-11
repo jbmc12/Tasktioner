@@ -60,6 +60,11 @@ erDiagram
   needs "tasks of a category" as a property, and leaving it out avoids JSON loops.
 - **Deleting a category keeps its tasks.** Only the rows in `task_categories` disappear (the service removes the
   links first; the cascade in the SQL script does the same at database level).
+- **Deleting an account deletes everything it owns** (`DELETE /api/profile`, after typing the password again).
+  No extra table or column is needed. `AccountDeletionService` deletes children before parents: the user's tasks
+  (Hibernate removes their `task_categories` rows first), then the user's categories, then the user. All of this happens in one
+  transaction, so a failure deletes nothing. The `ON DELETE CASCADE` on every foreign key would do the same at
+  database level; the explicit order also works if Hibernate created the tables without cascades.
 - **Overdue is calculated, not stored:** `done = false AND due_date < today`. Storing it would go stale every midnight.
 - **Passwords** are stored as BCrypt hashes (60 characters), never in plain text.
 - **Pictures** are stored as a short key (`study`, `fox`…). The web and mobile apps each map the key to an image,

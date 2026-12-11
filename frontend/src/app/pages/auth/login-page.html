@@ -16,6 +16,12 @@
         <div class="alert-body">Your session has expired. Please sign in again to continue.</div>
       </div>
     }
+    @if (accountDeleted()) {
+      <div class="alert alert-info" role="status">
+        <app-icon name="info" />
+        <div class="alert-body">Your account and all its tasks and categories were deleted.</div>
+      </div>
+    }
 
     @if (serverError(); as message) {
       <div class="alert alert-error" role="alert">

@@ -37,6 +37,8 @@ export class LoginPage {
   protected readonly showPassword = signal(false);
   /** True after an automatic sign-out; the page explains why. */
   protected readonly sessionExpired = computed(() => this.reason() === 'expired');
+  /** True right after deleting the account; the page confirms it. */
+  protected readonly accountDeleted = computed(() => this.reason() === 'deleted');
 
   /** @returns true when the field is empty and should show its error (after touching it or submitting) */
   protected invalid(field: 'username' | 'password'): boolean {

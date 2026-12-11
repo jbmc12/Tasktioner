@@ -62,7 +62,7 @@ IntelliJ **Tools → Generate JavaDoc…** (details in [SETUP.md](SETUP.md#9-rea
 | `/tasks/new`, `/tasks/:id/edit` | Task form | signed in |
 | `/categories` | Manage categories (name + picture) | signed in |
 | `/overview` | Progress: totals, % done, tasks per category, due this week | signed in |
-| `/profile` | Account + preferences (avatar, theme, text size) | signed in |
+| `/profile` | Account + preferences (avatar, theme, text size) + delete account | signed in |
 | `/help`, `/help/:topic` | Help centre: search, topics, A–Z index | everyone |
 | anything else | Page not found | everyone |
 
@@ -110,9 +110,6 @@ frontend/src/
 
 PWA: service worker registered (`ngsw-worker.js`), `manifest.webmanifest` with 8 icons + 1 maskable,
 offline mode tested (app opens and shows the last loaded tasks).
-Lighthouse 12+ no longer has a "PWA" category; check it in DevTools → Application → Manifest / Service workers.
-HTTPS: when deployed (Netlify, Vercel, GitHub Pages…) HTTPS and the redirect from HTTP are provided by the host;
-`localhost` counts as secure for service workers.
 
 ---
 

@@ -56,6 +56,7 @@ import com.tasktioner.app.ui.components.AppIcon
  * Sign-in screen. Screens only draw the state and forward user actions; the logic lives in [LoginViewModel].
  *
  * @param sessionExpired true when the app came here because the server rejected the token; shows why
+ * @param accountDeleted true right after the user deleted their account; confirms it
  * @param onSignedIn called once the session is saved
  * @param onCreateAccount opens the create-account screen
  * @param onHelp opens the help screen (available before signing in)
@@ -63,6 +64,7 @@ import com.tasktioner.app.ui.components.AppIcon
 @Composable
 fun LoginScreen(
     sessionExpired: Boolean,
+    accountDeleted: Boolean,
     onSignedIn: () -> Unit,
     onCreateAccount: () -> Unit,
     onHelp: () -> Unit,
@@ -79,6 +81,9 @@ fun LoginScreen(
 
         if (sessionExpired && state.error == null) {
             MessageBox(UiText.Res(R.string.error_session_expired), isError = false)
+        }
+        if (accountDeleted && state.error == null) {
+            MessageBox(UiText.Res(R.string.login_account_deleted), isError = false)
         }
         state.error?.let { MessageBox(it, isError = true) }
 
@@ -257,14 +262,14 @@ private fun MessageBox(message: UiText, isError: Boolean) {
 }
 
 /**
- * Password input with a show / hide button.
+ * Password input with a show / hide button. `internal` so the "Delete account" dialog can reuse it.
  *
  * @param error shown under the field instead of [hint] when present
  * @param imeAction what the keyboard's action key does (Next to move on, Done to submit)
  * @param onDone runs when the keyboard's Done key is pressed
  */
 @Composable
-private fun PasswordField(
+internal fun PasswordField(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,

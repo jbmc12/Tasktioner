@@ -29,6 +29,7 @@ Version 1.0.0 · Angular 22 · Spring Boot 4.2 · Hibernate · MariaDB
 - **connection** → [Messages and problems](09-messages.md)
 - **dark mode** → [Profile and preferences](06-preferences.md)
 - **delete** → [Creating and editing tasks](03-tasks.md)
+- **delete account** → [Signing in and your account](02-account.md)
 - **description** → [Creating and editing tasks](03-tasks.md)
 - **done** → [Creating and editing tasks](03-tasks.md)
 - **due date** → [Creating and editing tasks](03-tasks.md)
